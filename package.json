@@ -1,0 +1,17 @@
+{
+  "name": "world-magazine",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "视界周刊 (World Dispatch) — 手机端新闻杂志风全球深度阅读与 AI 配图应用",
+  "scripts": {
+    "start": "node server.js",
+    "generate": "node src/generate-issue.js",
+    "build": "node src/build-static.js",
+    "seed": "node src/seed-sample.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.5.0"
+  }
+}

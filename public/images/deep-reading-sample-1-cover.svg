@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#261C14"/>
+      <stop offset="100%" stop-color="#463323"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#92400E" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#92400E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="675"/>
+    <line x1="600" y1="0" x2="600" y2="675"/>
+    <line x1="1120" y1="0" x2="1120" y2="675"/>
+    <line x1="0" y1="140" x2="1200" y2="140"/>
+    <line x1="0" y1="535" x2="1200" y2="535"/>
+    <rect x="40" y="36" width="1120" height="603" fill="none" stroke-opacity="0.45"/>
+  </g>
+  <path d="M0 490 Q320 440 620 485 T1200 460 L1200 675 L0 675 Z" fill="#17110C" opacity="0.86"/><path d="M220 430 L520 430 L490 470 L250 470 Z" fill="#FDE68A" opacity="0.24"/><circle cx="920" cy="210" r="68" fill="#F59E0B" opacity="0.18"/>
+  <rect x="76" y="72" width="12" height="54" fill="#92400E"/>
+  <text x="104" y="96" fill="#F8F5EE" font-family="Georgia, serif" font-size="22" letter-spacing="4" opacity="0.94">DEEP REFLECTION &amp; LIFE INSIGHTS</text>
+  <text x="104" y="124" fill="#D4CFC4" font-family="sans-serif" font-size="16" letter-spacing="2" opacity="0.8">全球视野 · 思想专栏</text>
+  <text x="1120" y="616" text-anchor="end" fill="#F8F5EE" font-family="Georgia, serif" font-size="16" letter-spacing="3" opacity="0.64">WORLD DISPATCH · EDITORIAL ARCHIVE</text>
+</svg>

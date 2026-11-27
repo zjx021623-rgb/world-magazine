@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>视界周刊 · World Dispatch</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css?v=0.9.0" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部报头 Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="masthead-meta">
+          <span class="issue-pill" id="issueLabel">创刊号</span>
+          <span class="date-label" id="issueDate">2026-11-26</span>
+        </div>
+        <div class="masthead-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="切换阅读主题" title="切换日间/夜间模式">
+            ◐
+          </button>
+          <button class="icon-btn" id="openStudioBtn" type="button" aria-label="采编与手机访问" title="AI 采编与手机访问">
+            ✦ 采编
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead-brand">
+        <div class="brand-kicker">GLOBAL JOURNALISM &amp; DEEP REFLECTION</div>
+        <h1 class="brand-title">视界周刊</h1>
+        <p class="brand-subtitle" id="issueSubtitle">全球现场、跨文化视野与深度人生思辨</p>
+      </div>
+
+      <!-- 期号切换条（多期时自动显示） -->
+      <div class="issue-switcher" id="issueSwitcher" hidden></div>
+
+      <!-- 领域分类导航 -->
+      <nav class="section-tabs" id="sectionTabs" aria-label="杂志栏目"></nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content" id="mainFeed">
+      <div class="loading-state" id="loadingState">
+        <div class="spinner"></div>
+        <p>正在排版本期杂志...</p>
+      </div>
+    </main>
+
+    <!-- 文章深度阅读全屏抽屉 -->
+    <article class="reader-overlay" id="readerOverlay" hidden aria-hidden="true">
+      <div class="reader-progress-track">
+        <div class="reader-progress-bar" id="readerProgressBar"></div>
+      </div>
+      <div class="reader-topbar">
+        <button class="reader-back-btn" id="readerBackBtn" type="button">← 返回刊物</button>
+        <div class="reader-tools">
+          <button class="tool-chip" id="fontSizeBtn" type="button" title="切换字号">字号 A</button>
+          <button class="tool-chip" id="bookmarkBtn" type="button" title="收藏文章">☆ 收藏</button>
+        </div>
+      </div>
+      <div class="reader-scroll" id="readerScroll">
+        <div class="reader-body" id="readerBody"></div>
+      </div>
+    </article>
+
+    <!-- 采编室 / 手机访问弹窗 -->
+    <div class="modal-backdrop" id="studioModal" hidden>
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+        <div class="modal-header">
+          <div>
+            <span class="modal-kicker">EDITORIAL STUDIO &amp; MOBILE SYNC</span>
+            <h2 id="studioTitle">AI 采编台 &amp; 手机访问指南</h2>
+          </div>
+          <button class="icon-btn" id="closeStudioBtn" type="button" aria-label="关闭">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <section class="studio-card" id="lanCard">
+            <h3>1. 手机随时打开阅读</h3>
+            <p class="studio-hint" id="serverModeHint">正在检测运行模式...</p>
+            <div class="lan-list" id="lanUrlsList"></div>
+            <p class="studio-tip">提示：在手机浏览器中点击“添加到主屏幕”，即可像独立杂志 App 一样全屏阅读；若部署 <code>dist/</code> 到 GitHub Pages / Cloudflare Pages，出门在外也能随时看。</p>
+          </section>
+
+          <section class="studio-card" id="generateSection">
+            <h3>2. 用 Gemini 采编新内容</h3>
+            <div class="form-group">
+              <label for="customCategory">选择板块</label>
+              <select id="customCategory">
+                <option value="deep-reading">✦ 深度阅读（长篇非虚构 + 人生经验）</option>
+                <option value="world">时政与财经（国际地缘 / 宏观经济 / 市场）</option>
+                <option value="tech">科技与科学（AI / 前沿商业 / 基础科学）</option>
+                <option value="entertainment">娱乐与文化（PC与主机游戏 / 影视 / 设计）</option>
+                <option value="society">社会与生活（城市观察 / 工作 / 观念）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="customTopicInput">定制选题（可选，留空则由 Gemini 主动搜寻全球焦点）</label>
+              <input id="customTopicInput" type="text" placeholder="例如：北欧四天工作制实验 / PC 掌机生态演进..." />
+            </div>
+            <div class="studio-btn-row">
+              <button class="primary-btn" id="generateCustomBtn" type="button">撰写单篇深度图文</button>
+              <button class="secondary-btn" id="generateFullIssueBtn" type="button">生成全套新刊（全部板块）</button>
+            </div>
+            <p class="studio-status" id="studioStatus"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手机底部导航栏 -->
+    <footer class="mobile-bottom-nav" aria-label="快捷导航">
+      <button class="bottom-nav-btn is-active" data-nav="all" type="button">
+        <span class="nav-icon">◫</span>
+        <span>今日杂志</span>
+      </button>
+      <button class="bottom-nav-btn" data-nav="deep-reading" type="button">
+        <span class="nav-icon">✦</span>
+        <span>深度阅读</span>
+      </button>
+      <button class="bottom-nav-btn" data-nav="saved" type="button">
+        <span class="nav-icon">★</span>
+        <span>我的收藏</span>
+      </button>
+      <button class="bottom-nav-btn" id="bottomStudioBtn" type="button">
+        <span class="nav-icon">✎</span>
+        <span>AI 采编</span>
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js?v=0.9.0"></script>
+</body>
+</html>

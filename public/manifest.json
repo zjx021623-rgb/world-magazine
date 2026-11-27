@@ -1,0 +1,16 @@
+{
+  "name": "视界周刊 · World Dispatch",
+  "short_name": "视界周刊",
+  "description": "面向手机阅读的全球深度新闻杂志与人生思辨刊物",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#B3261E",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
