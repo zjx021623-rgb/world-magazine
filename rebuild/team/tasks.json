@@ -6,9 +6,9 @@
     "title": "验证协调接入",
     "scope": "team/ 接入记录",
     "accept": "读取基线和队列；提交无副作用测试 PR，记录各角色连接/真实触发能力",
-    "state": "todo",
-    "note": "",
-    "evidence": ""
+    "state": "blocked",
+    "note": "当前会话 GitHub 读取及规划分支提交已验证；旭do、Gemini、Antigravity 等独立客户端尚未完成读/写/触发探针。待私有仓库及对应客户端连接可用。",
+    "evidence": "docs/P0-STATUS.md; team/connectivity.json"
   },
   {
     "id": "P0-02",
@@ -17,9 +17,9 @@
     "title": "初始化独立新项目",
     "scope": "根目录/CI/本地工具链",
     "accept": "新仓库或独立工作树确认；旧 main SHA 未变；无发布和密钥；CI 离线通过",
-    "state": "todo",
-    "note": "",
-    "evidence": ""
+    "state": "review",
+    "note": "已在本地独立 Git 仓库初始化，无付费依赖和业务发布；本地 CI 命令通过。待新私有仓库创建、同步并独立验收。",
+    "evidence": "docs/P0-STATUS.md; npm run ci"
   },
   {
     "id": "P0-03",
@@ -28,9 +28,9 @@
     "title": "产品范围与验收标准确认",
     "scope": "docs/PRD 和决策",
     "accept": "用户确认目标与 MVP 边界，未定预算标注",
-    "state": "todo",
-    "note": "",
-    "evidence": ""
+    "state": "review",
+    "note": "产品规划已提交且用户授权启动 P0；待确认出刊时区、预算与发布范围。尚未开始真实付费调用。",
+    "evidence": "docs/PRD.md; docs/DECISIONS.md"
   },
   {
     "id": "P1-01",

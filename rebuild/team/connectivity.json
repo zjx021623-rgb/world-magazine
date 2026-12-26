@@ -1,0 +1,50 @@
+{
+  "asOf": "2026-12-26",
+  "coordinator": "Dot",
+  "legacyGitHub": {
+    "read": "verified",
+    "write": "verified on previous planning branch",
+    "workflow": "verified on legacy repository only"
+  },
+  "newRepository": {
+    "local": "initialized",
+    "remote": "blocked: GitHub connector has no create repository capability; CLI and browser not authenticated"
+  },
+  "agents": [
+    {
+      "role": "Dot",
+      "clientIdentity": "unverified",
+      "repoRead": "unverified",
+      "repoWrite": "unverified",
+      "dispatch": "unverified"
+    },
+    {
+      "role": "ChatGPT",
+      "clientIdentity": "current session",
+      "repoRead": "verified legacy planning",
+      "repoWrite": "previous planning write verified",
+      "dispatch": "unverified"
+    },
+    {
+      "role": "Codex",
+      "clientIdentity": "current work session",
+      "repoRead": "verified legacy planning",
+      "repoWrite": "local bootstrap",
+      "dispatch": "unverified"
+    },
+    {
+      "role": "Gemini",
+      "clientIdentity": "unverified",
+      "repoRead": "unverified",
+      "repoWrite": "unverified",
+      "dispatch": "unverified"
+    },
+    {
+      "role": "Antigravity",
+      "clientIdentity": "unverified",
+      "repoRead": "unverified",
+      "repoWrite": "unverified",
+      "dispatch": "unverified"
+    }
+  ]
+}
