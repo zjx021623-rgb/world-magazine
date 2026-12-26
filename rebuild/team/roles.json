@@ -1,0 +1,14 @@
+{
+  "coordinator": "Dot",
+  "displayName": "旭do",
+  "productOwner": "家旭",
+  "roles": {
+    "Dot": "项目协调",
+    "ChatGPT": "产品与独立审查",
+    "Codex": "工程开发",
+    "Gemini": "内容采编",
+    "Antigravity": "前端与UI/UX"
+  },
+  "dispatchStatus": "unverified",
+  "sourceOfTruth": "team/tasks.json"
+}
