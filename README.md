@@ -2,7 +2,7 @@
 
 面向**手机深度阅读**的个人全球新闻杂志（PWA 移动网页版），由 Gemini API 驱动采编、联网求证与新闻纪实配图。
 
-[协作入口](AGENTS.md) · [开发计划](docs/PLAN.md) · [任务队列](team/tasks.json) · [Bot 交接记录](../../actions/workflows/team-handoff.yml)
+[协作入口](AGENTS.md) · [开发计划](docs/PLAN.md) · [任务队列](team/tasks.json) · [任务检查记录](../../actions/workflows/team-handoff.yml)
 
 ## 核心特点
 
