@@ -1,0 +1,83 @@
+[
+  {
+    "id": "A1",
+    "owner": "Codex",
+    "needs": [],
+    "title": "建立基线，核对栏目与测试，检查出刊记录",
+    "accept": "附 npm test、build 结果及部署未知项",
+    "state": "todo",
+    "note": "",
+    "evidence": ""
+  },
+  {
+    "id": "A2",
+    "owner": "Gemini",
+    "needs": [],
+    "title": "制作一篇深读样稿及事实表",
+    "accept": "至少五节，两份独立可追溯来源，标明日期、分歧和推论，AI 图注明示意",
+    "state": "todo",
+    "note": "",
+    "evidence": ""
+  },
+  {
+    "id": "A3",
+    "owner": "Antigravity",
+    "needs": [],
+    "title": "记录首页到文章再返回的体验",
+    "accept": "390px 与窄屏截图，标出阅读耗时和返回位置",
+    "state": "todo",
+    "note": "",
+    "evidence": ""
+  },
+  {
+    "id": "B1",
+    "owner": "Codex",
+    "needs": [
+      "A1",
+      "A2"
+    ],
+    "title": "校验来源、重复、图片与生成失败回退",
+    "accept": "异常样例测试通过，构建或审校失败时不覆盖上期",
+    "state": "todo",
+    "note": "",
+    "evidence": ""
+  },
+  {
+    "id": "B2",
+    "owner": "Antigravity",
+    "needs": [
+      "A1",
+      "A3"
+    ],
+    "title": "实现十分钟导读与独立深读入口",
+    "accept": "真机检查收藏、字号、返回位置、离线及新刊刷新",
+    "state": "todo",
+    "note": "",
+    "evidence": ""
+  },
+  {
+    "id": "C1",
+    "owner": "ChatGPT",
+    "needs": [
+      "B1",
+      "B2"
+    ],
+    "title": "独立审查样刊与构建产物",
+    "accept": "附审查记录，无未解决阻塞项",
+    "state": "todo",
+    "note": "",
+    "evidence": ""
+  },
+  {
+    "id": "D1",
+    "owner": "Dot",
+    "needs": [
+      "C1"
+    ],
+    "title": "汇总连续三期运行与费用",
+    "accept": "附三次运行链接、风险与上线建议，不自动发布",
+    "state": "todo",
+    "note": "",
+    "evidence": ""
+  }
+]

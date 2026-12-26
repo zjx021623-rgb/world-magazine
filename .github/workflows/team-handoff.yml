@@ -1,0 +1,20 @@
+name: Team handoff
+on:
+  push:
+    branches: [main]
+    paths: ['team/**', 'AGENTS.md', 'docs/PLAN.md', '.github/workflows/team-handoff.yml']
+  pull_request:
+    paths: ['team/**', 'AGENTS.md', 'docs/PLAN.md', '.github/workflows/team-handoff.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node team/bot.mjs > "$RUNNER_TEMP/queue.txt"
+          sed 's/^/    /' "$RUNNER_TEMP/queue.txt" >> "$GITHUB_STEP_SUMMARY"
